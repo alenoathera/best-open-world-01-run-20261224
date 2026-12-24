@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sundrift Post — Open-World Courier</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="world-canvas" aria-label="Sundrift Post open world"></canvas>
+
+    <header class="hud-top-left panel" id="status-panel">
+      <div class="brand-row">
+        <span class="brand-title">SUNDRIFT POST</span>
+        <span class="biome-tag" id="hud-biome">Brineport Harbor</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill coins-pill">
+          <span class="pill-label">COINS</span>
+          <span class="pill-value" id="hud-coins">25</span>
+        </div>
+        <div class="stat-pill mode-pill" id="hud-mode-pill">
+          <span class="pill-label">MODE</span>
+          <span class="pill-value" id="hud-mode">ON FOOT</span>
+        </div>
+        <div class="stat-pill disc-pill">
+          <span class="pill-label">SPOTS</span>
+          <span class="pill-value" id="hud-discoveries">0/6</span>
+        </div>
+      </div>
+      <div class="meter-wrap">
+        <span class="meter-label" id="hud-meter-label">STAMINA</span>
+        <div class="meter-track">
+          <div class="meter-fill" id="hud-meter-fill"></div>
+        </div>
+        <span class="meter-speed" id="hud-speed">0 km/h</span>
+      </div>
+    </header>
+
+    <section class="hud-top-center panel" id="quest-panel">
+      <div class="quest-kicker" id="hud-quest-kicker">ACTIVE DISPATCH · 1/4</div>
+      <div class="quest-title-row">
+        <span class="quest-title" id="hud-quest-title">Lantern Oil to Gullpoint Lighthouse</span>
+        <span class="quest-dist" id="hud-quest-dist">380m SW</span>
+      </div>
+      <div class="quest-hint" id="hud-quest-hint">Route: Follow the coastal trail southwest · Reward: 35 coins</div>
+    </section>
+
+    <aside class="hud-top-right panel" id="minimap-panel">
+      <div class="minimap-head">
+        <span class="compass-chip" id="hud-compass">SW 225°</span>
+        <span class="clock-chip" id="hud-time">MORNING</span>
+      </div>
+      <canvas id="minimap-canvas" width="188" height="142"></canvas>
+      <div class="minimap-foot">
+        <span>[M] Full Map</span>
+        <span id="hud-gate-status">Gate: Locked</span>
+      </div>
+    </aside>
+
+    <div class="prompt-pill hidden" id="hud-prompt">Press [E] to mount Courier Trike</div>
+    <div class="toast-banner hidden" id="hud-toast"></div>
+
+    <div class="summit-banner hidden" id="summit-banner">
+      <div class="banner-kicker">CONTRACT COMPLETE · SUMMIT REACHED</div>
+      <div class="banner-title">Crownspire Standing Stones</div>
+      <div class="banner-sub" id="summit-banner-sub">All valley routes mastered · 265 coins earned</div>
+    </div>
+
+    <footer class="hud-bottom-controls panel">
+      <span><b>WASD / Arrows</b> Move</span>
+      <span><b>Shift</b> Sprint / Drift</span>
+      <span><b>E</b> Mount / Deliver</span>
+      <span><b>M</b> World Map</span>
+      <span><b>R</b> Waypoint Pulse</span>
+    </footer>
+
+    <div class="full-map-overlay hidden" id="full-map-overlay">
+      <div class="full-map-card panel">
+        <div class="full-map-header">
+          <div>
+            <div class="map-kicker">CARTOGRAPHY · SUNDRIFT VALLEY (4800 × 3600)</div>
+            <h2 class="map-title">Districts, Roads &amp; Landmarks</h2>
+          </div>
+          <div class="map-legend">
+            <span class="legend-item"><i class="dot dot-player"></i>You</span>
+            <span class="legend-item"><i class="dot dot-vehicle"></i>Trike</span>
+            <span class="legend-item"><i class="dot dot-target"></i>Destination</span>
+            <span class="legend-item"><i class="dot dot-spot"></i>Discovery</span>
+            <button type="button" id="close-map-btn" class="map-close-btn">Close [M]</button>
+          </div>
+        </div>
+        <canvas id="fullmap-canvas" width="960" height="540"></canvas>
+        <div class="full-map-footer" id="fullmap-footer">
+          Active route shown as dashed amber line · Paved highways favor Trike speed; Marsh &amp; Pine trails slow wheels.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
